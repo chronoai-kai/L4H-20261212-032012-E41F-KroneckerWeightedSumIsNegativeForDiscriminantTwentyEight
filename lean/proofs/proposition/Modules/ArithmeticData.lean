@@ -27,9 +27,12 @@ def balancedSum (term : Nat → Int) : Nat → Nat → Nat → Int
         balancedSum term fuel start half +
           balancedSum term fuel (start + half) (count - half)
 
+def weightedTerm (weight : Int) (value : Unit → Int) : Int :=
+  if weight = 0 then 0 else weight * value ()
+
 def hyperbolaSum (n : Nat) (value : Nat → Int) : Int :=
   let pivot := max 1 n.sqrt
-  let small (d : Nat) := chi28 d * value (n / d)
+  let small (d : Nat) := weightedTerm (chi28 d) (fun _ => value (n / d))
   let large (q : Nat) :=
-    (chiPrefix (n / q) - chiPrefix (max pivot (n / (q + 1)))) * value q
+    weightedTerm (chiPrefix (n / q) - chiPrefix (max pivot (n / (q + 1)))) (fun _ => value q)
   balancedSum small 13 1 (pivot - 1) + balancedSum large 13 0 (n / (pivot + 1))

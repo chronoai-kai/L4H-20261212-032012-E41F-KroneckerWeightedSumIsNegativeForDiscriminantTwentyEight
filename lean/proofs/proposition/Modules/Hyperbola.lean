@@ -80,10 +80,14 @@ theorem largeDivisor_sum (n r : ℕ) (value : ℕ → ℤ) :
       have hmono : n / (q + 1) ≤ n / q := Nat.div_le_div_left (by omega) hq0
       rw [chiPrefix_interval (max_le hr hmono)]
 
+private theorem weightedTerm_eq (weight : ℤ) (value : Unit → ℤ) :
+    weightedTerm weight value = weight * value () := by
+  by_cases h : weight = 0 <;> simp [weightedTerm, h]
+
 theorem hyperbolaSum_correct (n : ℕ) (hpos : 0 < n) (hbound : n ≤ 3120515)
     (value : ℕ → ℤ) :
     hyperbolaSum n value = ∑ d ∈ Finset.Ioc 1 n, chi28 d * value (n / d) := by
-  unfold hyperbolaSum
+  simp only [hyperbolaSum, weightedTerm_eq]
   let pivot := max 1 n.sqrt
   have hp : 1 ≤ pivot := le_max_left _ _
   have hpn : pivot ≤ n := max_le (by omega) (Nat.sqrt_le_self _)
