@@ -2,16 +2,6 @@ import Convolution
 
 open scoped BigOperators
 
-def balancedSum (term : ℕ → ℤ) : ℕ → ℕ → ℕ → ℤ
-  | 0, start, count => if count = 0 then 0 else term (start + 1)
-  | fuel + 1, start, count =>
-      if count ≤ 1 then
-        if count = 0 then 0 else term (start + 1)
-      else
-        let half := count / 2
-        balancedSum term fuel start half +
-          balancedSum term fuel (start + half) (count - half)
-
 theorem balancedSum_correct (term : ℕ → ℤ) (fuel start count : ℕ) (h : count ≤ 2 ^ fuel) :
     balancedSum term fuel start count = ∑ i ∈ Finset.Ioc start (start + count), term i := by
   have short (start count : ℕ) (hc : count ≤ 1) :
@@ -89,13 +79,6 @@ theorem largeDivisor_sum (n r : ℕ) (value : ℕ → ℤ) :
         exact (Nat.mul_le_mul_right q (show r ≤ r + 1 by omega)).trans (by simpa [Nat.mul_comm] using h)
       have hmono : n / (q + 1) ≤ n / q := Nat.div_le_div_left (by omega) hq0
       rw [chiPrefix_interval (max_le hr hmono)]
-
-def hyperbolaSum (n : ℕ) (value : ℕ → ℤ) : ℤ :=
-  let pivot := max 1 n.sqrt
-  let small (d : ℕ) := chi28 d * value (n / d)
-  let large (q : ℕ) :=
-    (chiPrefix (n / q) - chiPrefix (max pivot (n / (q + 1)))) * value q
-  balancedSum small 13 1 (pivot - 1) + balancedSum large 13 0 (n / (pivot + 1))
 
 theorem hyperbolaSum_correct (n : ℕ) (hpos : 0 < n) (hbound : n ≤ 3120515)
     (value : ℕ → ℤ) :

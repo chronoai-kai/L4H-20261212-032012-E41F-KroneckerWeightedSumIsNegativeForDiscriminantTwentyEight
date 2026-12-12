@@ -1,3 +1,4 @@
+import ArithmeticData
 import Mathlib.NumberTheory.ArithmeticFunction.Liouville
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Algebra.BigOperators.Intervals
@@ -9,12 +10,6 @@ import Mathlib.Tactic.Ring
 
 open scoped BigOperators ArithmeticFunction
 open ArithmeticFunction
-
-def chi28 (n : ℕ) : ℤ :=
-  let r := n % 28
-  if r ∈ ({1, 3, 9, 19, 25, 27} : Finset ℕ) then 1
-  else if r ∈ ({5, 11, 13, 15, 17, 23} : Finset ℕ) then -1
-  else 0
 
 theorem chi28_reduce (n : ℕ) : chi28 (n % 28) = chi28 n := by
   simp [chi28]
@@ -191,14 +186,6 @@ theorem signedPrefix_convolution (n : ℕ) :
           exact ⟨⟨h.1, (Nat.le_mul_of_pos_right k hd0).trans h.2⟩, Nat.mul_pos h.1 hd0, h.2⟩
       rw [← Finset.sum_filter, hD]
       exact Finset.sum_congr rfl fun k _ => mul_comm _ _
-
-def chiPrefix (n : ℕ) : ℤ :=
-  let r := n % 28
-  if r = 1 ∨ r = 2 ∨ (5 ≤ r ∧ r ≤ 8) ∨ r = 11 ∨ r = 12 then 1
-  else if r = 3 ∨ r = 4 ∨ r = 9 ∨ r = 10 then 2
-  else if r = 15 ∨ r = 16 ∨ (19 ≤ r ∧ r ≤ 22) ∨ r = 25 ∨ r = 26 then -1
-  else if r = 17 ∨ r = 18 ∨ r = 23 ∨ r = 24 then -2
-  else 0
 
 theorem chiPrefix_succ (n : ℕ) : chiPrefix (n + 1) = chiPrefix n + chi28 (n + 1) := by
   have table : ∀ r : Fin 28, chiPrefix (r.val + 1) = chiPrefix r.val + chi28 (r.val + 1) := by

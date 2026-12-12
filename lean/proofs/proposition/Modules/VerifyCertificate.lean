@@ -1,4 +1,6 @@
-import CertificateData
+import Hyperbola
+import SquareCount
+import CheckedRanges
 
 open scoped BigOperators
 
@@ -62,25 +64,6 @@ theorem witness_sum (verified : ∀ n, 0 < n → inCertificate n → verifiedAt 
     signedPrefix witness = 0 := by
   have hv : inCertificate witness := Or.inr ⟨1, by decide, (Nat.div_one _).symm⟩
   rw [← table_correct verified witness hv, table_witness]
-
-def checkedBetween (f : ℕ → ℕ) (a b : ℕ) : Prop :=
-  ∀ i : ℕ, a ≤ i → i < b → verifiedAt (f i)
-
-theorem checkedBetween_of_fin (f : ℕ → ℕ) (start count : ℕ)
-    (checked : ∀ i : Fin count, verifiedAt (f (start + i.val))) :
-    checkedBetween f start (start + count) := by
-  intro i hlo hhi
-  have hj : i - start < count := by omega
-  have h := checked ⟨i - start, hj⟩
-  simpa only [Nat.add_sub_of_le hlo] using h
-
-theorem checkedBetween_join {f : ℕ → ℕ} {a b c : ℕ}
-    (first : checkedBetween f a b) (last : checkedBetween f b c) :
-    checkedBetween f a c := by
-  intro i hlo hhi
-  by_cases h : i < b
-  · exact first i hlo h
-  · exact last i (Nat.le_of_not_gt h) hhi
 
 theorem all_verified_of_intervals
     (small : checkedBetween id 1 1767)

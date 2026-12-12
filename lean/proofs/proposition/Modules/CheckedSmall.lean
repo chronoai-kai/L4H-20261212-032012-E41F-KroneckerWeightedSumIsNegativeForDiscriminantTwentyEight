@@ -1,4 +1,4 @@
-import VerifyCertificate
+import CheckedRanges
 
 private theorem smallCheckedFrom1 : checkedBetween id 1 25 :=
   checkedBetween_of_fin id 1 24 (by decide +kernel)

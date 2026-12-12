@@ -2,9 +2,6 @@ import Convolution
 
 open scoped BigOperators
 
-def coprimeFourteenPrefix (n : ℕ) : ℕ :=
-  (n + 1) / 2 - (n + 7) / 14
-
 theorem chi28_sq (k : ℕ) : chi28 (k ^ 2) = if k % 2 = 1 ∧ k % 7 ≠ 0 then 1 else 0 := by
   have table : ∀ r : Fin 28, chi28 (r.val ^ 2) =
       if r.val % 2 = 1 ∧ r.val % 7 ≠ 0 then 1 else 0 := by decide +kernel
